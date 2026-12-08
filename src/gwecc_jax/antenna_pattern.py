@@ -18,4 +18,4 @@ def antenna_pattern(pos, gwra, gwsindec):
     fplus = 0.5 * (m_dot_pos**2 - n_dot_pos**2) / denom
     fcross = (m_dot_pos * n_dot_pos) / denom
 
-    return fplus, fcross, denom
+    return fplus, fcross, -omhat_dot_pos
