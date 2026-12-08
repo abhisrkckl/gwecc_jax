@@ -36,7 +36,7 @@ def mikkola(e, l):
     sqrt_term = jnp.sqrt(alpha**3 + beta**2)
 
     z = jnp.where(
-        beta > 0,
+        beta >= 0,
         jnp.cbrt(beta + sqrt_term),
         jnp.cbrt(beta - sqrt_term),
     )
@@ -123,11 +123,11 @@ def true_anomaly_diff(e, u):
     )
 
     v_u = 2 * jnp.arctan2(beta_phi * su, 1 - beta_phi * cu)
-    v_l = v_u + e * su
 
-    return v_l
+    return v_u
 
 
+@jax.jit
 def orbital_phase(e, n, l, γ, M, η):
     x = (M * n) ** (2 / 3)
     k = advance_of_periastron(x, e, η)
@@ -137,7 +137,8 @@ def orbital_phase(e, n, l, γ, M, η):
     eφ = angular_eccentricity(x, e, η)
 
     u = mikkola(e, l)
-    v_l = true_anomaly_diff(eφ, u)
+    v_u = true_anomaly_diff(eφ, u)
+    v_l = v_u + u - l
     v = v_l + l
 
     W = (1 + k) * v_l
