@@ -191,7 +191,7 @@ def test_evolve_orbit_consistency():
     γ0 = 0.2
     t = 1e6  # s
 
-    n, e, l, γ = evolve_orbit(M, η, t0, e0, n0, l0, γ0, t)
+    n, e, l, γ = evolve_orbit(M, η, e0, n0, l0, γ0, t)
 
     assert n > n0
     assert e < e0

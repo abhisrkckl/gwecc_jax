@@ -1,4 +1,4 @@
-from gwecc_jax.orbital_phase import mikkola, kepler
+from gwecc_jax.orbital_phase import mikkola, kepler, true_anomaly_diff, orbital_phase
 import jax.numpy as jnp
 import jax
 
@@ -38,3 +38,31 @@ def test_mikkola_derivative():
             assert jnp.isclose(
                 du_dl, du_dl_expected, rtol=1e-6
             ), f"Failed for e={e}, l={l} (du/dl)"
+
+
+def test_true_anomaly_diff():
+    # Test that true_anomaly_diff returns the expected values for known inputs
+    e_values = jnp.array([0.1, 0.5, 0.9])
+    u_values = jnp.array([0.0, jnp.pi / 4, jnp.pi / 2])
+
+    for e in e_values:
+        for u in u_values:
+            v_u = true_anomaly_diff(e, u)
+            # Check that v_u is within the expected range
+            assert -jnp.pi <= v_u <= jnp.pi, f"Failed for e={e}, u={u}"
+
+
+def test_orbital_phase():
+    # Test that orbital_phase returns expected values for known inputs
+    e = 0.5
+    n = 1e-8
+    l = jnp.pi / 4
+    γ = 0.1
+    M = 1000
+    η = 0.25
+
+    u, w = orbital_phase(e, n, l, γ, M, η)
+
+    # Check that the outputs are within expected ranges
+    assert -jnp.pi <= u - l <= jnp.pi, f"Failed for u={u}"
+    assert -jnp.pi <= w - γ <= jnp.pi, f"Failed for w={w}"
