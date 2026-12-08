@@ -116,11 +116,7 @@ def true_anomaly_diff(e, u):
     su = jnp.sin(u)
     cu = jnp.cos(u)
 
-    beta_phi = jnp.where(
-        e > 1e-15,
-        (1 - jnp.sqrt(1 - e**2)) / e,
-        e / 2 + e**3 / 8 + e**5 / 16,
-    )
+    beta_phi = e / (1 + jnp.sqrt(1 - e**2))
 
     v_u = 2 * jnp.arctan2(beta_phi * su, 1 - beta_phi * cu)
 
