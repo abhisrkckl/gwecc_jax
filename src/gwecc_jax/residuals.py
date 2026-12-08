@@ -6,6 +6,7 @@ from .orbital_evolution import evolve_orbit
 from .orbital_phase import orbital_phase
 from .antenna_pattern import antenna_pattern
 
+
 def residual_PQR(e, u):
     su = jnp.sin(u)
     cu = jnp.cos(u)
@@ -35,6 +36,7 @@ def residual_px(e, u, ω, cosi):
     c0, c1, c2 = 1 - cosi**2, 1 + cosi**2, 2 * cosi
     sA0, sA1, sA2 = residual_A(e, u, ω)
     return c0 * sA0 + c1 * sA1, c2 * sA2
+
 
 def make_eccentric_pta_signal(tref, psrterm=True):
 
@@ -68,10 +70,10 @@ def make_eccentric_pta_signal(tref, psrterm=True):
         Fx_psi = Fp * sin_2psi + Fx * cos_2psi
 
         M = 10**log10_M * Msun_to_s
-        
+
         S0 = 10**log10_S0
 
-        n0 = 2 * jnp.pi * 10**log10_F0        
+        n0 = 2 * jnp.pi * 10**log10_F0
 
         # Earth term
         tE = toas - tref
@@ -97,5 +99,3 @@ def make_eccentric_pta_signal(tref, psrterm=True):
         return sE - sP
 
     return eccentric_pta_signal
-
-        
