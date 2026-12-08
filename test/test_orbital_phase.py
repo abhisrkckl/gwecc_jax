@@ -52,6 +52,35 @@ def test_true_anomaly_diff():
             assert -jnp.pi <= v_u <= jnp.pi, f"Failed for e={e}, u={u}"
 
 
+def test_true_anomaly_diff_small_e():
+    # Test that true_anomaly_diff behaves correctly for small eccentricities
+    e_values = jnp.array([1e-10, 1e-8, 1e-6])
+    u_values = jnp.array([0.0, jnp.pi / 4, jnp.pi / 2])
+
+    for e in e_values:
+        for u in u_values:
+            v_u = true_anomaly_diff(e, u)
+            # For small e, v should be approximately equal to u
+            assert jnp.isclose(v_u, 0, atol=1e-4), f"Failed for small e={e}, u={u}"
+
+
+def test_true_anomaly_diff_derivative():
+    e_values = jnp.array([0.0, 0.1, 0.5, 0.9])
+    u_values = jnp.linspace(0.0, 2 * jnp.pi, 10)
+
+    for e in e_values:
+        # JAX derivative with respect to u
+        dv_u_du_jax = jax.vmap(jax.grad(lambda u: true_anomaly_diff(e, u)))(u_values)
+
+        # Analytical derivative
+        dv_u_du_analytical = jnp.sqrt(1 - e**2) / (1 - e * jnp.cos(u_values)) - 1
+
+        assert jnp.allclose(
+            jnp.asarray(dv_u_du_jax),
+            jnp.asarray(dv_u_du_analytical),
+        )
+
+
 def test_orbital_phase():
     # Test that orbital_phase returns expected values for known inputs
     e = 0.5
