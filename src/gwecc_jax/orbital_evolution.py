@@ -247,15 +247,12 @@ def γbar3_from_e(e, η):
 def evolve_orbit(
     M,
     η,
-    t0,
     e0,
     n0,
     l0,
     γ0,
-    t,
+    dt,
 ):
-    dt = t - t0
-
     Mch = M * η ** (3 / 5)
 
     τ0 = τ_from_e(e0)
@@ -280,7 +277,7 @@ def evolve_orbit(
     γbar3 = γbar3_from_e(e, η)
     γ = γ0 + (γbar10 - γbar1) * β1 + (γbar20 - γbar2) * β2 + (γbar30 - γbar3) * β3
 
-    return n, e, l, γ
+    return e, n, l, γ
 
 
 def de__dt(Mch, e, n):
